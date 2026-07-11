@@ -172,8 +172,8 @@ export default function DashboardPage() {
                 <p className="text-3xl font-bold text-purple-600">{stats.performance}%</p>
               </div>
             </div>
-            {dutyTrackerSection}
             {negativePerformersSection}
+            {dutyTrackerSection}
           </div>
         );
 
@@ -198,8 +198,8 @@ export default function DashboardPage() {
                 <p className="text-3xl font-bold text-purple-600">{stats.performance}%</p>
               </div>
             </div>
-            {dutyTrackerSection}
             {negativePerformersSection}
+            {dutyTrackerSection}
           </div>
         );
 
@@ -224,8 +224,8 @@ export default function DashboardPage() {
                 <p className="text-3xl font-bold text-purple-600">{stats.performance}%</p>
               </div>
             </div>
-            {dutyTrackerSection}
             {negativePerformersSection}
+            {dutyTrackerSection}
           </div>
         );
 
