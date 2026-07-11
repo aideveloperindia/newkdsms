@@ -12,9 +12,12 @@ import NestedNegativePerformers, {
 } from '@/components/dashboard/NestedNegativePerformers';
 import OutboundDutyForm from '@/components/executive/OutboundDutyForm';
 import InboundDutyForm from '@/components/executive/InboundDutyForm';
+import ExecutiveVisitAiAgent from '@/components/dashboard/ExecutiveVisitAiAgent';
+import ExecutiveDutyTracker from '@/components/dashboard/ExecutiveDutyTracker';
 import { getDemoNegativesForRole } from '@/lib/demoData';
 
 const ROLES_WITH_NEGATIVES = ['management', 'agm', 'zonal_manager', 'executive'];
+const ROLES_WITH_DUTY_TRACKER = ['management', 'agm', 'zonal_manager'];
 
 const NEGATIVE_START_BY_ROLE: Record<string, NestedStartLevel> = {
   management: 'zonal_managers',
@@ -99,6 +102,13 @@ export default function DashboardPage() {
     />
   ) : null;
 
+  const dutyTrackerSection = ROLES_WITH_DUTY_TRACKER.includes(user.role) ? (
+    <div className="space-y-6">
+      <ExecutiveVisitAiAgent zone={user.role === 'zonal_manager' ? user.zone : undefined} />
+      <ExecutiveDutyTracker zone={user.role === 'zonal_manager' ? user.zone : undefined} />
+    </div>
+  ) : null;
+
   const renderRoleBasedContent = () => {
     switch (user.role) {
       case 'agent':
@@ -136,8 +146,8 @@ export default function DashboardPage() {
             <div>
               <h2 className="text-xl font-semibold text-gray-900 mb-4">Executive Duties</h2>
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                <OutboundDutyForm executiveName={user.name} />
-                <InboundDutyForm executiveName={user.name} />
+                <OutboundDutyForm executiveName={user.name} executiveZone={user.zone} />
+                <InboundDutyForm executiveName={user.name} executiveZone={user.zone} />
               </div>
             </div>
 
@@ -162,6 +172,7 @@ export default function DashboardPage() {
                 <p className="text-3xl font-bold text-purple-600">{stats.performance}%</p>
               </div>
             </div>
+            {dutyTrackerSection}
             {negativePerformersSection}
           </div>
         );
@@ -187,6 +198,7 @@ export default function DashboardPage() {
                 <p className="text-3xl font-bold text-purple-600">{stats.performance}%</p>
               </div>
             </div>
+            {dutyTrackerSection}
             {negativePerformersSection}
           </div>
         );
@@ -212,6 +224,7 @@ export default function DashboardPage() {
                 <p className="text-3xl font-bold text-purple-600">{stats.performance}%</p>
               </div>
             </div>
+            {dutyTrackerSection}
             {negativePerformersSection}
           </div>
         );

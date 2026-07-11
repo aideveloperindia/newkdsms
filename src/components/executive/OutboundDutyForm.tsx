@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { TruckIcon } from '@heroicons/react/24/outline';
+import LocationBurstCapture from '@/components/executive/LocationBurstCapture';
+import { LocationBurstResult } from '@/lib/locationBurst';
+import { saveDutyWithLocation } from '@/lib/dutyStorage';
 
 const MILK_TYPES = [
   { id: 'full_cream', name: 'Full Cream Milk' },
@@ -27,10 +30,16 @@ interface OutboundDutyFormData {
 
 interface OutboundDutyFormProps {
   executiveName: string;
+  executiveZone?: string;
 }
 
-export default function OutboundDutyForm({ executiveName }: OutboundDutyFormProps) {
+export default function OutboundDutyForm({
+  executiveName,
+  executiveZone,
+}: OutboundDutyFormProps) {
   const [saved, setSaved] = useState(false);
+  const [locationBurst, setLocationBurst] = useState<LocationBurstResult | null>(null);
+  const [submitError, setSubmitError] = useState('');
   const {
     register,
     handleSubmit,
@@ -46,11 +55,28 @@ export default function OutboundDutyForm({ executiveName }: OutboundDutyFormProp
   });
 
   const onSubmit = (data: OutboundDutyFormData) => {
+    if (!locationBurst) {
+      setSubmitError('Live location burst is required before submitting outbound duty.');
+      return;
+    }
+
+    setSubmitError('');
+    saveDutyWithLocation({
+      executiveName,
+      executiveZone,
+      dutyType: 'outbound',
+      submittedAt: new Date().toISOString(),
+      formData: data,
+      locationBurst,
+    });
+
     const key = `outboundDuty_${executiveName.replace(/\s+/g, '_')}`;
     const existing = JSON.parse(localStorage.getItem(key) || '[]');
-    existing.unshift({ ...data, submittedAt: new Date().toISOString() });
+    existing.unshift({ ...data, locationBurst, submittedAt: new Date().toISOString() });
     localStorage.setItem(key, JSON.stringify(existing.slice(0, 20)));
+
     setSaved(true);
+    setLocationBurst(null);
     reset({
       date: new Date().toISOString().slice(0, 10),
       startTime: '05:00',
@@ -75,6 +101,12 @@ export default function OutboundDutyForm({ executiveName }: OutboundDutyFormProp
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
+        <LocationBurstCapture
+          capturedBurst={locationBurst}
+          onCaptured={setLocationBurst}
+          onClear={() => setLocationBurst(null)}
+        />
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
@@ -154,12 +186,17 @@ export default function OutboundDutyForm({ executiveName }: OutboundDutyFormProp
           />
         </div>
 
-        <button type="submit" className="btn-primary w-full md:w-auto">
-          Submit Outbound Duty
+        <button
+          type="submit"
+          disabled={!locationBurst}
+          className="btn-primary w-full md:w-auto disabled:opacity-60"
+        >
+          Submit Outbound Duty with Location
         </button>
 
+        {submitError && <p className="text-error text-sm">{submitError}</p>}
         {saved && (
-          <p className="text-success text-sm">Outbound duty entry saved successfully.</p>
+          <p className="text-success text-sm">Outbound duty and live location saved successfully.</p>
         )}
       </form>
     </div>
