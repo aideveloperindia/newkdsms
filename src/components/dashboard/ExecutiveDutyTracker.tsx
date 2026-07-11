@@ -57,6 +57,8 @@ export default function ExecutiveDutyTracker({ zone }: ExecutiveDutyTrackerProps
               record.locationBurst.longitude
             );
 
+            const formData = record.formData as Record<string, unknown>;
+
             return (
               <div
                 key={record.id}
@@ -104,11 +106,11 @@ export default function ExecutiveDutyTracker({ zone }: ExecutiveDutyTrackerProps
                 </div>
 
                 <div className="mt-2 text-xs text-gray-500">
-                  {record.dutyType === 'outbound' && record.formData.agentName && (
-                    <span>Agent visit: {String(record.formData.agentName)} · </span>
+                  {record.dutyType === 'outbound' && !!formData.agentName && (
+                    <span>Agent visit: {String(formData.agentName)} · </span>
                   )}
-                  {record.dutyType === 'inbound' && record.formData.clientName && (
-                    <span>New client: {String(record.formData.clientName)} · </span>
+                  {record.dutyType === 'inbound' && !!formData.clientName && (
+                    <span>New client: {String(formData.clientName)} · </span>
                   )}
                   Flags: {record.locationBurst.flags.join(', ')}
                 </div>

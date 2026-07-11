@@ -90,7 +90,7 @@ export function runDutyVerificationAgent(
 
   const executivesInZone = zone
     ? ['Executive 11', 'Executive 15', 'Executive 16']
-    : [...byExecutive.keys()];
+    : Array.from(byExecutive.keys());
 
   const results: ExecutiveVisitAnalysis[] = [];
 

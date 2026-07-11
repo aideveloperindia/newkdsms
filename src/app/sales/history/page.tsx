@@ -5,7 +5,7 @@ import SalesHistory from '@/components/sales/SalesHistory';
 
 export default function SalesHistoryPage() {
   return (
-    <DashboardLayout userRole="agent" userName="John Doe">
+    <DashboardLayout>
       <div className="max-w-7xl mx-auto">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Sales History</h1>

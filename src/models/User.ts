@@ -20,7 +20,7 @@ const UserSchema = new mongoose.Schema({
   },
   zone: {
     type: String,
-    required: function() {
+    required: function (this: { role: string }) {
       return ['agent', 'executive', 'zonal_manager'].includes(this.role);
     },
     trim: true
@@ -28,7 +28,7 @@ const UserSchema = new mongoose.Schema({
   supervisor: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: function() {
+    required: function (this: { role: string }) {
       return this.role === 'agent';
     }
   },

@@ -5,7 +5,7 @@ import DailySalesForm from '@/components/sales/DailySalesForm';
 
 export default function DailySalesPage() {
   return (
-    <DashboardLayout userRole="agent" userName="John Doe">
+    <DashboardLayout>
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Daily Sales Entry</h1>

@@ -98,7 +98,8 @@ export function computeCascadingNegatives(
   maxPerList = 4
 ): CascadingNegatives {
   const { todayStart } = getTodayAndYesterdayRanges();
-  const negativeAgents = agents
+  const negativeAgents = (
+    agents
     .map((agent) => {
       const todaySales = todayByUser.get(agent.id) || 0;
       const yesterdaySales = yesterdayByUser.get(agent.id) || 0;
@@ -116,8 +117,8 @@ export function computeCascadingNegatives(
         difference: yesterdaySales - todaySales,
       };
     })
-    .filter((item): item is NegativePerformer => item !== null)
-    .sort((a, b) => b.difference - a.difference);
+    .filter((item) => item !== null) as NegativePerformer[]
+  ).sort((a, b) => b.difference - a.difference);
 
   const negativeAgentIds = new Set(negativeAgents.map((agent) => agent.id));
 

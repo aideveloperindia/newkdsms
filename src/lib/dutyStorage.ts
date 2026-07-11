@@ -8,7 +8,7 @@ export interface DutyLocationRecord {
   executiveZone?: string;
   dutyType: DutyType;
   submittedAt: string;
-  formData: Record<string, unknown>;
+  formData: object;
   locationBurst: LocationBurstResult;
 }
 
