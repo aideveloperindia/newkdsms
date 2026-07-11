@@ -1,0 +1,123 @@
+{"kind":"deck","id":"pr/8sizxd","name":"Deck"}
+{"kind":"layout","layoutId":"3c3a8936-1fed-4c2b-a48b-8f3770014f2b","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"dfed7306-0ed9-42f3-b854-bb910a288f88","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/dwjehe","slide":1,"title":"KDSMS / live scan","textShapes":15}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":1,"name":"KDSMS / live scan-label","text":"KDSMS / live scan","textPreview":"KDSMS / live scan","textChars":17,"textLines":1,"bbox":[42,28,320,18]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":1,"name":"page-1","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[1218,696,20,16]}
+{"kind":"shape","id":"sh/58z25kb6","slide":1,"bbox":[42,126,8,148]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":1,"name":"cover-title","text":"KDSMS is already a role-based\nsales system","textPreview":"KDSMS is already a role-based | sales system","textChars":42,"textLines":2,"bbox":[64,116,620,180]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":1,"name":"cover-subtitle","text":"The live site has clear entry pages, role-specific dashboards, and management views that connect field activity to company totals.","textPreview":"The live site has clear entry pages, role-specific dashboards, and management views that connect field activity to company totals.","textChars":130,"textLines":1,"bbox":[64,322,620,94]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":1,"text":"Live scan of https://kdsms.vercel.app on July 2, 2026","textPreview":"Live scan of https://kdsms.vercel.app on July 2, 2026","textChars":53,"textLines":1,"bbox":[64,490,620,34]}
+{"kind":"shape","id":"sh/5wjudg7a","slide":1,"bbox":[760,126,478,456]}
+{"kind":"textbox","id":"sh/u54zidon","slide":1,"text":"What the scan found","textPreview":"What the scan found","textChars":19,"textLines":1,"bbox":[786,154,300,26]}
+{"kind":"textbox","id":"sh/nqxs72x4","slide":1,"text":"Entry pages","textPreview":"Entry pages","textChars":11,"textLines":1,"bbox":[786,206,130,22]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":1,"text":"/, /demo-login, /project-quotation","textPreview":"/, /demo-login, /project-quotation","textChars":34,"textLines":1,"bbox":[900,206,312,52]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":1,"text":"Operations","textPreview":"Operations","textChars":10,"textLines":1,"bbox":[786,292,130,22]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":1,"text":"/agents, /executives, /sales/daily, /sales/history","textPreview":"/agents, /executives, /sales/daily, /sales/history","textChars":50,"textLines":1,"bbox":[900,292,312,52]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":1,"text":"Leadership","textPreview":"Leadership","textChars":10,"textLines":1,"bbox":[786,378,130,22]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":1,"text":"/direct-access, /management, /agm, /zm","textPreview":"/direct-access, /management, /agm, /zm","textChars":38,"textLines":1,"bbox":[900,378,312,52]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":1,"text":"Gaps","textPreview":"Gaps","textChars":4,"textLines":1,"bbox":[786,464,130,22]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":1,"text":"/auth/login is a placeholder and /dashboard returns 404","textPreview":"/auth/login is a placeholder and /dashboard returns 404","textChars":55,"textLines":1,"bbox":[900,464,312,52]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":1,"text":"12 live pages found, plus one clear 404 route.","textPreview":"12 live pages found, plus one clear 404 route.","textChars":46,"textLines":1,"bbox":[786,500,390,34]}
+{"kind":"notes","id":"nt/dwjehe","slide":1,"text":""}
+{"kind":"slide","id":"sl/e598wv","slide":2,"title":"Flow","textShapes":20}
+{"kind":"textbox","id":"sh/8v6psfil","slide":2,"name":"Flow-label","text":"Flow","textPreview":"Flow","textChars":4,"textLines":1,"bbox":[42,28,320,18]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":2,"name":"page-2","text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[1218,696,20,16]}
+{"kind":"textbox","id":"sh/qpg3ex0n","slide":2,"text":"The site moves from entry to\nmanagement review","textPreview":"The site moves from entry to | management review","textChars":46,"textLines":2,"bbox":[42,78,1080,70]}
+{"kind":"textbox","id":"sh/x4nap4r6","slide":2,"text":"Each role sees the same business through a different lens, which is why the site feels like an operating system instead of a brochure.","textPreview":"Each role sees the same business through a different lens, which is why the site feels like an operating system instead of a brochure.","textChars":134,"textLines":1,"bbox":[42,194,980,28]}
+{"kind":"shape","id":"sh/8jqh0fep","slide":2,"bbox":[42,228,216,190]}
+{"kind":"textbox","id":"sh/fyxobm58","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[58,240,184,18]}
+{"kind":"textbox","id":"sh/qd4vmtwr","slide":2,"text":"Home and Demo Login","textPreview":"Home and Demo Login","textChars":19,"textLines":1,"bbox":[58,264,184,46]}
+{"kind":"textbox","id":"sh/xs72x4na","slide":2,"text":"Visitors can enter the product without setup or training.","textPreview":"Visitors can enter the product without setup or training.","textChars":57,"textLines":1,"bbox":[58,316,184,92]}
+{"kind":"shape","id":"sh/87ed8bat","slide":2,"bbox":[276,228,216,190]}
+{"kind":"textbox","id":"sh/ed8v6psf","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[292,240,184,18]}
+{"kind":"textbox","id":"sh/7y1kre1w","slide":2,"text":"Direct Access","textPreview":"Direct Access","textChars":13,"textLines":1,"bbox":[292,264,184,46]}
+{"kind":"textbox","id":"sh/wjudg7ad","slide":2,"text":"Role cards make the operating model visible immediately.","textPreview":"Role cards make the operating model visible immediately.","textChars":56,"textLines":1,"bbox":[292,316,184,92]}
+{"kind":"shape","id":"sh/p4r65wju","slide":2,"bbox":[510,228,216,190]}
+{"kind":"textbox","id":"sh/i5sneloj","slide":2,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[526,240,184,18]}
+{"kind":"textbox","id":"sh/7qpg3ex0","slide":2,"text":"Agent Daily Sales","textPreview":"Agent Daily Sales","textChars":17,"textLines":1,"bbox":[526,264,184,46]}
+{"kind":"textbox","id":"sh/0bi9s36h","slide":2,"text":"Agents capture milk sales from the field each day.","textPreview":"Agents capture milk sales from the field each day.","textChars":50,"textLines":1,"bbox":[526,316,184,92]}
+{"kind":"shape","id":"sh/pwb2hwfy","slide":2,"bbox":[744,228,216,190]}
+{"kind":"textbox","id":"sh/itgfmlkj","slide":2,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[760,240,184,18]}
+{"kind":"textbox","id":"sh/7ed8bat4","slide":2,"text":"Sales History","textPreview":"Sales History","textChars":13,"textLines":1,"bbox":[760,264,184,46]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":2,"text":"Teams review totals and compare results by date.","textPreview":"Teams review totals and compare results by date.","textChars":48,"textLines":1,"bbox":[760,316,184,92]}
+{"kind":"shape","id":"sh/q5o7qpg3","slide":2,"bbox":[978,228,216,190]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":2,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[994,240,184,18]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":2,"text":"Management Review","textPreview":"Management Review","textChars":17,"textLines":1,"bbox":[994,264,184,46]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":2,"text":"AGM, zone manager, and leadership see the roll-up.","textPreview":"AGM, zone manager, and leadership see the roll-up.","textChars":50,"textLines":1,"bbox":[994,316,184,92]}
+{"kind":"shape","id":"sh/qh0fepkz","slide":2,"bbox":[258,323,18,0]}
+{"kind":"shape","id":"sh/18jqh0fe","slide":2,"bbox":[492,323,18,0]}
+{"kind":"shape","id":"sh/8nqxs72x","slide":2,"bbox":[726,323,18,0]}
+{"kind":"shape","id":"sh/j6tovaho","slide":2,"bbox":[960,323,18,0]}
+{"kind":"textbox","id":"sh/ulwval87","slide":2,"text":"Example numbers already live in the dashboards: Agent - ₹5,200 today, Executive - 20 agents, Zone Manager - 4 areas and 80 agents, AGM - 6 zones, 24 areas, 480 agents, Management - ₹2.32M company total.","textPreview":"Example numbers already live in the dashboards: Agent - ₹5,200 today, Executive - 20 agents, Zone Manager - 4 areas and 80 agents, AGM - ...","textChars":202,"textLines":1,"bbox":[42,456,1190,26]}
+{"kind":"notes","id":"nt/e598wv","slide":2,"text":""}
+{"kind":"slide","id":"sl/xlidss","slide":3,"title":"Route map","textShapes":5}
+{"kind":"textbox","id":"sh/byhgn29g","slide":3,"name":"Route map-label","text":"Route map","textPreview":"Route map","textChars":9,"textLines":1,"bbox":[42,28,320,18]}
+{"kind":"textbox","id":"sh/0je9cvix","slide":3,"name":"page-3","text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1218,696,20,16]}
+{"kind":"textbox","id":"sh/t47y1kre","slide":3,"text":"Most routes are live,\nand the gaps are isolated","textPreview":"Most routes are live, | and the gaps are isolated","textChars":47,"textLines":2,"bbox":[42,78,1110,70]}
+{"kind":"textbox","id":"sh/il0rqd4v","slide":3,"text":"The scan found a practical production surface for demos, operations, and leadership review.","textPreview":"The scan found a practical production surface for demos, operations, and leadership review.","textChars":91,"textLines":1,"bbox":[42,192,980,28]}
+{"kind":"textbox","id":"sh/0rqd4vmt","slide":3,"text":"12 live pages were confirmed, with only one clear 404 route.","textPreview":"12 live pages were confirmed, with only one clear 404 route.","textChars":60,"textLines":1,"bbox":[42,620,860,24]}
+{"kind":"table","id":"tb/udg7adsj","slide":3,"name":"","rows":6,"cols":3,"preview":"Route group | Live pages | What the scan found","bbox":[42,228,1196,356]}
+{"kind":"notes","id":"nt/xlidss","slide":3,"text":""}
+{"kind":"slide","id":"sl/xzmdz4","slide":4,"title":"Business value","textShapes":28}
+{"kind":"textbox","id":"sh/xczed8v6","slide":4,"name":"Business value-label","text":"Business value","textPreview":"Business value","textChars":14,"textLines":1,"bbox":[42,28,320,18]}
+{"kind":"textbox","id":"sh/qpg3ex0n","slide":4,"name":"page-4","text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[1218,696,20,16]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":4,"text":"Less handoff, more visibility","textPreview":"Less handoff, more visibility","textChars":29,"textLines":1,"bbox":[42,78,1100,68]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":4,"text":"The live pages already support demos, daily execution, and multi-level oversight without needing a separate explanation layer.","textPreview":"The live pages already support demos, daily execution, and multi-level oversight without needing a separate explanation layer.","textChars":126,"textLines":1,"bbox":[42,142,1000,28]}
+{"kind":"shape","id":"sh/x4nap4r6","slide":4,"bbox":[42,198,286,176]}
+{"kind":"shape","id":"sh/qd4vmtwr","slide":4,"bbox":[42,198,6,176]}
+{"kind":"textbox","id":"sh/fyxobm58","slide":4,"text":"Demo","textPreview":"Demo","textChars":4,"textLines":1,"bbox":[60,214,250,20]}
+{"kind":"textbox","id":"sh/87ed8bat","slide":4,"text":"Faster stakeholder walkthroughs","textPreview":"Faster stakeholder walkthroughs","textChars":31,"textLines":1,"bbox":[60,242,250,58]}
+{"kind":"textbox","id":"sh/xs72x4na","slide":4,"text":"Demo Login and Direct Access make the product easy to explain.","textPreview":"Demo Login and Direct Access make the product easy to explain.","textChars":62,"textLines":1,"bbox":[60,306,250,54]}
+{"kind":"shape","id":"sh/xkf6dcbu","slide":4,"bbox":[350,198,286,176]}
+{"kind":"shape","id":"sh/4zidonyd","slide":4,"bbox":[350,198,6,176]}
+{"kind":"textbox","id":"sh/fepkzupw","slide":4,"text":"Control","textPreview":"Control","textChars":7,"textLines":1,"bbox":[368,214,250,20]}
+{"kind":"textbox","id":"sh/mtwra5gb","slide":4,"text":"Accountability becomes visible","textPreview":"Accountability becomes visible","textChars":30,"textLines":1,"bbox":[368,242,250,58]}
+{"kind":"textbox","id":"sh/xc3ylc7u","slide":4,"text":"Each role has a visible home from agent to management.","textPreview":"Each role has a visible home from agent to management.","textChars":54,"textLines":1,"bbox":[368,306,250,54]}
+{"kind":"shape","id":"sh/4r65wjud","slide":4,"bbox":[658,198,286,176]}
+{"kind":"shape","id":"sh/f6dcbulw","slide":4,"bbox":[658,198,6,176]}
+{"kind":"textbox","id":"sh/mlkjm1cf","slide":4,"text":"Loop","textPreview":"Loop","textChars":4,"textLines":1,"bbox":[676,214,250,20]}
+{"kind":"textbox","id":"sh/x0nuxc3y","slide":4,"text":"Daily data becomes repeatable","textPreview":"Daily data becomes repeatable","textChars":29,"textLines":1,"bbox":[676,242,250,58]}
+{"kind":"textbox","id":"sh/4fu18jqh","slide":4,"text":"Sales Daily and Sales History keep reporting repeatable.","textPreview":"Sales Daily and Sales History keep reporting repeatable.","textChars":56,"textLines":1,"bbox":[676,306,250,54]}
+{"kind":"shape","id":"sh/4nap4r65","slide":4,"bbox":[966,198,272,176]}
+{"kind":"shape","id":"sh/t83itgfm","slide":4,"bbox":[966,198,6,176]}
+{"kind":"textbox","id":"sh/mhk3q5o7","slide":4,"text":"Commercial","textPreview":"Commercial","textChars":10,"textLines":1,"bbox":[984,214,236,20]}
+{"kind":"textbox","id":"sh/b2hwfyxo","slide":4,"text":"The site can sell itself","textPreview":"The site can sell itself","textChars":24,"textLines":1,"bbox":[984,242,236,58]}
+{"kind":"textbox","id":"sh/4byhgn29","slide":4,"text":"Project Quotation packages the offer into three price tiers.","textPreview":"Project Quotation packages the offer into three price tiers.","textChars":60,"textLines":1,"bbox":[984,306,236,54]}
+{"kind":"shape","id":"sh/twra5gbq","slide":4,"bbox":[42,414,1196,180]}
+{"kind":"textbox","id":"sh/m58z25kb","slide":4,"text":"Live evidence from the dashboards","textPreview":"Live evidence from the dashboards","textChars":33,"textLines":1,"bbox":[60,434,500,24]}
+{"kind":"textbox","id":"sh/bq1oryts","slide":4,"text":"Agent","textPreview":"Agent","textChars":5,"textLines":1,"bbox":[60,474,190,20]}
+{"kind":"textbox","id":"sh/47y1kre1","slide":4,"text":"₹5,200 today","textPreview":"₹5,200 today","textChars":12,"textLines":1,"bbox":[60,498,190,48]}
+{"kind":"textbox","id":"sh/tsvu9kni","slide":4,"text":"Executive","textPreview":"Executive","textChars":9,"textLines":1,"bbox":[262,474,170,20]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":4,"text":"20 agents","textPreview":"20 agents","textChars":9,"textLines":1,"bbox":[262,498,170,48]}
+{"kind":"textbox","id":"sh/q5o7qpg3","slide":4,"text":"Zone Manager","textPreview":"Zone Manager","textChars":12,"textLines":1,"bbox":[444,474,250,20]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":4,"text":"4 areas / 80 agents","textPreview":"4 areas / 80 agents","textChars":19,"textLines":1,"bbox":[444,498,250,48]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":4,"text":"AGM","textPreview":"AGM","textChars":3,"textLines":1,"bbox":[706,474,290,20]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":4,"text":"6 zones / 24 areas / 480 agents","textPreview":"6 zones / 24 areas / 480 agents","textChars":31,"textLines":1,"bbox":[706,498,290,48]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":4,"text":"Management","textPreview":"Management","textChars":10,"textLines":1,"bbox":[1008,474,240,20]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":4,"text":"₹2.32M company total","textPreview":"₹2.32M company total","textChars":20,"textLines":1,"bbox":[1008,498,240,48]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":4,"text":"That hierarchy already gives the business a common language for performance, capacity, and escalation.","textPreview":"That hierarchy already gives the business a common language for performance, capacity, and escalation.","textChars":102,"textLines":1,"bbox":[60,558,1040,22]}
+{"kind":"notes","id":"nt/xzmdz4","slide":4,"text":""}
+{"kind":"slide","id":"sl/iyd1d9","slide":5,"title":"Next step","textShapes":16}
+{"kind":"textbox","id":"sh/g7adsji5","slide":5,"name":"Next step-label","text":"Next step","textPreview":"Next step","textChars":9,"textLines":1,"bbox":[42,28,320,18]}
+{"kind":"textbox","id":"sh/rmhk3q5o","slide":5,"name":"page-5","text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1218,696,20,16]}
+{"kind":"textbox","id":"sh/y1kre1w7","slide":5,"text":"Two route fixes make this customer-ready","textPreview":"Two route fixes make this customer-ready","textChars":40,"textLines":1,"bbox":[42,78,1110,70]}
+{"kind":"textbox","id":"sh/90je9cvi","slide":5,"text":"The core business flow is already present, so the remaining work is mostly route cleanup and navigation polish.","textPreview":"The core business flow is already present, so the remaining work is mostly route cleanup and navigation polish.","textChars":111,"textLines":1,"bbox":[42,144,1000,28]}
+{"kind":"shape","id":"sh/gfmlkjm1","slide":5,"bbox":[42,202,560,320]}
+{"kind":"shape","id":"sh/rytsvu9k","slide":5,"bbox":[634,202,602,320]}
+{"kind":"textbox","id":"sh/yd0z6103","slide":5,"text":"Keep","textPreview":"Keep","textChars":4,"textLines":1,"bbox":[64,224,200,24]}
+{"kind":"textbox","id":"sh/9cvixcze","slide":5,"text":"Fix","textPreview":"Fix","textChars":3,"textLines":1,"bbox":[656,224,200,24]}
+{"kind":"shape","id":"sh/gr2p8nqx","slide":5,"bbox":[64,262,500,24]}
+{"kind":"textbox","id":"sh/ahoza1gv","slide":5,"text":"- Demo login path","textPreview":"- Demo login path","textChars":17,"textLines":1,"bbox":[64,300,500,28]}
+{"kind":"textbox","id":"sh/32lszqtc","slide":5,"text":"- Direct-access role hierarchy","textPreview":"- Direct-access role hierarchy","textChars":30,"textLines":1,"bbox":[64,330,500,28]}
+{"kind":"textbox","id":"sh/sneloj2t","slide":5,"text":"- Agent, executive, zone, AGM, and management pages","textPreview":"- Agent, executive, zone, AGM, and management pages","textChars":51,"textLines":1,"bbox":[64,360,500,28]}
+{"kind":"textbox","id":"sh/l87ed8ba","slide":5,"text":"- Sales Daily and Sales History","textPreview":"- Sales Daily and Sales History","textChars":31,"textLines":1,"bbox":[64,390,500,28]}
+{"kind":"textbox","id":"sh/at47y1kr","slide":5,"text":"- Project Quotation","textPreview":"- Project Quotation","textChars":19,"textLines":1,"bbox":[64,420,500,28]}
+{"kind":"shape","id":"sh/3ex0nuxc","slide":5,"bbox":[656,262,520,24]}
+{"kind":"textbox","id":"sh/szqtcj6t","slide":5,"text":"- /dashboard returns 404","textPreview":"- /dashboard returns 404","textChars":24,"textLines":1,"bbox":[656,300,520,28]}
+{"kind":"textbox","id":"sh/lkjm1cfa","slide":5,"text":"- /auth/login is only a redirect placeholder","textPreview":"- /auth/login is only a redirect placeholder","textChars":44,"textLines":1,"bbox":[656,330,520,28]}
+{"kind":"textbox","id":"sh/ex0nuxc3","slide":5,"text":"- Make the homepage navigation more explicit","textPreview":"- Make the homepage navigation more explicit","textChars":44,"textLines":1,"bbox":[656,360,520,28]}
+{"kind":"textbox","id":"sh/3itgfmlk","slide":5,"text":"- Add sitemap and robots if crawlability matters","textPreview":"- Add sitemap and robots if crawlability matters","textChars":48,"textLines":1,"bbox":[656,390,520,28]}
+{"kind":"shape","id":"sh/vahoza1g","slide":5,"bbox":[42,550,1196,66]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":5,"text":"Recommended next step: clean the two rough routes, then use the role flow as the sales demo and operating model.","textPreview":"Recommended next step: clean the two rough routes, then use the role flow as the sales demo and operating model.","textChars":112,"textLines":1,"bbox":[60,566,1110,30]}
+{"kind":"notes","id":"nt/iyd1d9","slide":5,"text":""}
