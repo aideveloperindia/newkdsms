@@ -203,7 +203,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     ],
     highlightsTe: [
       'సేల్స్ అనామలీ: నిజామాబాద్ తగ్గుదల సాధారణ రోజు కంటే ఎక్కువ',
-      'ఏజెంట్ అనామలీ: ఏజెంట్ 6 ఒక్క రోజులో చాలా ఎక్కువ పడిపోయాడు',
+      'ఏజెంట్ అనామలీ: ఏజెంట్ 6 ఒక్క రోజులో అమ్మకాలు చాలా తగ్గాయి',
       'డ్యూటీ అనామలీ: ఎగ్జిక్యూటివ్ 15 లొకేషన్ ఇంటి/స్పూఫ్ లాగా ఉంది',
       'కవరేజ్ అనామలీ: ఇంకా 22 ఏజెంట్లు రిపోర్ట్ చేయలేదు',
       'మంచి విషయం: ఎగ్జిక్యూటివ్ 16 ఫీల్డ్ విజిట్ వెరిఫై అయింది',
@@ -211,7 +211,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     spokenEn:
       'Sir, here is the anomaly summary. The sales drop in Nizamabad is higher than a normal day. Agent six’s fall is unusually sharp. Executive fifteen’s location looks suspicious and may have been captured from home. Twenty-two agents have still not reported. On the positive side, Executive sixteen’s field visit looks genuine.',
     spokenTe:
-      'Sir. అసాధారణాల సారాంశం ఇది. నిజామాబాద్ అమ్మకాలు సాధారణ రోజు కంటే ఎక్కువగా తగ్గాయి. ఏజెంట్ ఆరు ఒక్క రోజులోనే చాలా పడిపోయాడు. ఎగ్జిక్యూటివ్ పదిహేను లొకేషన్ అనుమానంగా ఉంది. బహుశా ఇంటి నుంచి పంపినట్టు కనిపిస్తోంది. ఇంకా ఇరవై రెండు మంది ఏజెంట్లు నివేదిక ఇవ్వలేదు. మంచి విషయం ఏమిటంటే, ఎగ్జిక్యూటివ్ పదహారు క్షేత్ర పర్యటన సరిగ్గా జరిగింది.',
+      'Sir. అసాధారణాల సారాంశం ఇది. నిజామాబాద్ అమ్మకాలు సాధారణ రోజు కంటే ఎక్కువగా తగ్గాయి. ఏజెంట్ ఆరు వద్ద ఒక్క రోజులోనే అమ్మకాలు చాలా తగ్గాయి. ఎగ్జిక్యూటివ్ పదిహేను లొకేషన్ అనుమానంగా ఉంది. బహుశా ఇంటి నుంచి పంపినట్టు కనిపిస్తోంది. ఇంకా ఇరవై రెండు మంది ఏజెంట్లు నివేదిక ఇవ్వలేదు. మంచి విషయం ఏమిటంటే, ఎగ్జిక్యూటివ్ పదహారు క్షేత్ర పర్యటన సరిగ్గా జరిగింది.',
   },
 };
 
@@ -353,11 +353,18 @@ export function getSpokenText(
   return language === 'te' ? summary.spokenTe : summary.spokenEn;
 }
 
+export type VoiceGender = 'male' | 'female';
+
+export function pickRandomVoiceGender(): VoiceGender {
+  return Math.random() < 0.5 ? 'male' : 'female';
+}
+
 export function getSummaryAudioPath(
   intent: SummaryIntent,
-  language: SummaryLanguage
+  language: SummaryLanguage,
+  gender: VoiceGender = 'male'
 ): string {
-  return `/audio/chairman/${intent}-${language}.mp3`;
+  return `/audio/chairman/${intent}-${language}-${gender}.mp3`;
 }
 
 export function getHighlights(

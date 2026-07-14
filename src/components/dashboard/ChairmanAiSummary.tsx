@@ -12,7 +12,9 @@ import {
   SUMMARY_INTENTS,
   SummaryIntent,
   SummaryLanguage,
+  VoiceGender,
   getSummaryAudioPath,
+  pickRandomVoiceGender,
   runDemoChairmanSummary,
 } from '@/lib/chairmanAiSummary';
 
@@ -63,6 +65,7 @@ export default function ChairmanAiSummary() {
   const [highlights, setHighlights] = useState<string[]>([]);
   const [spoken, setSpoken] = useState('');
   const [spokenLanguage, setSpokenLanguage] = useState<SummaryLanguage>('te');
+  const [voiceGender, setVoiceGender] = useState<VoiceGender>('female');
   const [speechSupported, setSpeechSupported] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
@@ -78,10 +81,18 @@ export default function ChairmanAiSummary() {
     setIsSpeaking(false);
   };
 
-  const speakSummary = (text: string, replyLanguage: SummaryLanguage, intent: SummaryIntent) => {
+  const speakSummary = (
+    text: string,
+    replyLanguage: SummaryLanguage,
+    intent: SummaryIntent,
+    preferredGender?: VoiceGender
+  ) => {
     stopSpeech();
 
-    const audio = new Audio(getSummaryAudioPath(intent, replyLanguage));
+    const gender = preferredGender || pickRandomVoiceGender();
+    setVoiceGender(gender);
+
+    const audio = new Audio(getSummaryAudioPath(intent, replyLanguage, gender));
     audioRef.current = audio;
     setIsSpeaking(true);
 
@@ -207,8 +218,8 @@ export default function ChairmanAiSummary() {
             </h2>
             <p className="text-sm text-gray-600 mt-1">
               {language === 'te'
-                ? 'తెలుగు/ఇంగ్లీష్‌లో అడగండి. సమాధానం smooth neural voice‌తో, సరైన తెలుగు వ్యాకరణంతో వస్తుంది.'
-                : 'Ask in Telugu or English. Replies use a smooth neural voice with correct Telugu grammar.'}
+                ? 'తెలుగు/ఇంగ్లీష్‌లో అడగండి. సమాధానం సరైన వ్యాకరణంతో, యాదృచ్ఛిక పురుష/మహిళ neural voice‌తో వస్తుంది.'
+                : 'Ask in Telugu or English. Replies use correct Telugu grammar and a random male or female neural voice.'}
             </p>
           </div>
         </div>
@@ -402,8 +413,13 @@ export default function ChairmanAiSummary() {
                   </li>
                 ))}
               </ul>
-              <div className="rounded-lg bg-gray-50 border border-gray-100 px-3 py-3 text-sm text-gray-800 leading-relaxed">
-                {spoken}
+              <div className="rounded-lg bg-gray-50 border border-gray-100 px-3 py-3 text-sm text-gray-800 leading-relaxed space-y-2">
+                <p className="text-xs font-medium text-amber-700">
+                  {language === 'te'
+                    ? `వాయిస్: ${voiceGender === 'female' ? 'మహిళ' : 'పురుషుడు'} (యాదృచ్ఛికం)`
+                    : `Voice: ${voiceGender} (random)`}
+                </p>
+                <p>{spoken}</p>
               </div>
             </>
           )}
@@ -412,8 +428,8 @@ export default function ChairmanAiSummary() {
 
       <p className="text-xs text-gray-500 border-t pt-3">
         {language === 'te'
-          ? 'డెమో వాయిస్: smooth neural Telugu male voice (Microsoft Mohan). వ్యాకరణం సరిగా ఉన్న సాధారణ తెలుగు. ప్రొడక్షన్‌లో మీ AI / TTS API కనెక్ట్ అవుతుంది.'
-          : 'Demo voice: smooth neural Indian male voice (not browser robotic TTS). Telugu uses correct grammar. Production can connect your AI / TTS API key.'}
+          ? 'డెమో వాయిస్: ప్రతిసారి యాదృచ్ఛికంగా పురుష (Mohan) లేదా మహిళ (Shruti) neural voice. సరైన తెలుగు వ్యాకరణం. ప్రొడక్షన్‌లో మీ AI / TTS API కనెక్ట్ అవుతుంది.'
+          : 'Demo voice: randomly male (Prabhat) or female (Neerja) neural voice each time. Correct Telugu grammar. Production can connect your AI / TTS API key.'}
       </p>
     </div>
   );
