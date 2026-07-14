@@ -12,6 +12,7 @@ import {
   SUMMARY_INTENTS,
   SummaryIntent,
   SummaryLanguage,
+  getSummaryAudioPath,
   runDemoChairmanSummary,
 } from '@/lib/chairmanAiSummary';
 
@@ -33,136 +34,21 @@ declare global {
   }
 }
 
-function splitForNaturalPauses(text: string): string[] {
-  const parts: string[] = [];
-  let buffer = '';
-
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    buffer += ch;
-    if (ch === '.' || ch === '?' || ch === '!' || ch === ',' || ch === ';' || ch === '।') {
-      const trimmed = buffer.trim();
-      if (trimmed) {
-        parts.push(trimmed);
-      }
-      buffer = '';
-    }
+function stopBrowserSpeech() {
+  if (typeof window !== 'undefined' && window.speechSynthesis) {
+    window.speechSynthesis.cancel();
   }
-
-  const rest = buffer.trim();
-  if (rest) {
-    parts.push(rest);
-  }
-
-  return parts.length > 0 ? parts : [text];
 }
 
-function pickNaturalVoice(language: SummaryLanguage): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return null;
-
-  const scored = voices
-    .map((voice) => {
-      const lang = voice.lang.toLowerCase();
-      const name = voice.name.toLowerCase();
-      let score = 0;
-
-      if (language === 'te') {
-        if (lang.startsWith('te')) score += 100;
-        else if (lang.includes('en-in')) score += 20;
-        else return { voice, score: -1 };
-      } else {
-        if (lang.includes('en-in')) score += 100;
-        else if (lang.startsWith('en')) score += 70;
-        else return { voice, score: -1 };
-      }
-
-      if (
-        name.includes('natural') ||
-        name.includes('neural') ||
-        name.includes('enhanced') ||
-        name.includes('premium') ||
-        name.includes('studio')
-      ) {
-        score += 60;
-      }
-      if (name.includes('google')) score += 45;
-      if (name.includes('microsoft') || name.includes('azure')) score += 40;
-      if (
-        name.includes('samantha') ||
-        name.includes('ravi') ||
-        name.includes('veena') ||
-        name.includes('priya') ||
-        name.includes('neerja')
-      ) {
-        score += 25;
-      }
-      if (!voice.localService) score += 15;
-
-      return { voice, score };
-    })
-    .filter((item) => item.score >= 0)
-    .sort((a, b) => b.score - a.score);
-
-  return scored[0]?.voice || null;
-}
-
-function speakText(text: string, language: SummaryLanguage) {
+function speakBrowserFallback(text: string, language: SummaryLanguage) {
   if (typeof window === 'undefined' || !window.speechSynthesis) return;
 
-  window.speechSynthesis.cancel();
-
-  const chunks = splitForNaturalPauses(text);
-  const voice = pickNaturalVoice(language);
-  let index = 0;
-
-  const speakNext = () => {
-    if (index >= chunks.length) return;
-
-    const chunk = chunks[index];
-    const utterance = new SpeechSynthesisUtterance(chunk);
-    utterance.lang = language === 'te' ? 'te-IN' : 'en-IN';
-    // Slightly slower + soft pitch feels less robotic than default
-    utterance.rate = language === 'te' ? 0.86 : 0.9;
-    utterance.pitch = 1.05;
-    utterance.volume = 1;
-
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    const endsWithSoftPause = /[,;]$/.test(chunk);
-    const pauseMs = endsWithSoftPause ? 340 : 620;
-
-    utterance.onend = () => {
-      index += 1;
-      if (index < chunks.length) {
-        window.setTimeout(speakNext, pauseMs);
-      }
-    };
-
-    utterance.onerror = () => {
-      index += 1;
-      if (index < chunks.length) {
-        window.setTimeout(speakNext, 200);
-      }
-    };
-
-    window.speechSynthesis.speak(utterance);
-  };
-
-  // Voices often load async on first visit
-  if (!window.speechSynthesis.getVoices().length) {
-    window.speechSynthesis.onvoiceschanged = () => {
-      window.speechSynthesis.onvoiceschanged = null;
-      speakNext();
-    };
-    // Fallback if voiceschanged never fires
-    window.setTimeout(speakNext, 250);
-    return;
-  }
-
-  speakNext();
+  stopBrowserSpeech();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = language === 'te' ? 'te-IN' : 'en-IN';
+  utterance.rate = 0.88;
+  utterance.pitch = 1.02;
+  window.speechSynthesis.speak(utterance);
 }
 
 export default function ChairmanAiSummary() {
@@ -178,17 +64,52 @@ export default function ChairmanAiSummary() {
   const [spoken, setSpoken] = useState('');
   const [spokenLanguage, setSpokenLanguage] = useState<SummaryLanguage>('te');
   const [speechSupported, setSpeechSupported] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const stopSpeech = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+    stopBrowserSpeech();
+    setIsSpeaking(false);
+  };
+
+  const speakSummary = (text: string, replyLanguage: SummaryLanguage, intent: SummaryIntent) => {
+    stopSpeech();
+
+    const audio = new Audio(getSummaryAudioPath(intent, replyLanguage));
+    audioRef.current = audio;
+    setIsSpeaking(true);
+
+    audio.onended = () => {
+      setIsSpeaking(false);
+      audioRef.current = null;
+    };
+
+    audio.onerror = () => {
+      // Fallback only if neural clip fails to load
+      setIsSpeaking(false);
+      audioRef.current = null;
+      speakBrowserFallback(text, replyLanguage);
+    };
+
+    void audio.play().catch(() => {
+      setIsSpeaking(false);
+      audioRef.current = null;
+      speakBrowserFallback(text, replyLanguage);
+    });
+  };
 
   useEffect(() => {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     setSpeechSupported(Boolean(Recognition));
-    if (window.speechSynthesis) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
-    }
+    return () => {
+      stopSpeech();
+    };
   }, []);
 
   const runSummary = async (text: string) => {
@@ -222,7 +143,7 @@ export default function ChairmanAiSummary() {
       setHighlights(result.highlights);
       setSpoken(result.spoken);
       setSpokenLanguage(result.language);
-      speakText(result.spoken, result.language);
+      speakSummary(result.spoken, result.language, result.intent);
     } finally {
       setChecking(false);
     }
@@ -286,8 +207,8 @@ export default function ChairmanAiSummary() {
             </h2>
             <p className="text-sm text-gray-600 mt-1">
               {language === 'te'
-                ? 'తెలుగు/ఇంగ్లీష్‌లో అడగండి. డెమోలో 5 సీడెడ్ సమ్మరీలు వస్తాయి. ప్రొడక్షన్‌లో రియల్ AI API వాడతాం.'
-                : 'Ask in Telugu or English. Demo uses 5 seeded summaries. Production will use a real AI API key.'}
+                ? 'తెలుగు/ఇంగ్లీష్‌లో అడగండి. సమాధానం smooth neural voice‌తో, సరైన తెలుగు వ్యాకరణంతో వస్తుంది.'
+                : 'Ask in Telugu or English. Replies use a smooth neural voice with correct Telugu grammar.'}
             </p>
           </div>
         </div>
@@ -386,14 +307,24 @@ export default function ChairmanAiSummary() {
           </p>
         )}
 
-        {spoken && (
+        {spoken && activeIntent && (
           <button
             type="button"
-            onClick={() => speakText(spoken, spokenLanguage)}
+            onClick={() =>
+              isSpeaking
+                ? stopSpeech()
+                : speakSummary(spoken, spokenLanguage, activeIntent)
+            }
             className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-white px-4 py-2.5 text-sm font-medium text-amber-800 hover:bg-amber-50"
           >
             <SpeakerWaveIcon className="w-5 h-5" />
-            {language === 'te' ? 'మళ్లీ వినిపించు' : 'Speak again'}
+            {isSpeaking
+              ? language === 'te'
+                ? 'ఆపు'
+                : 'Stop voice'
+              : language === 'te'
+                ? 'మళ్లీ వినిపించు'
+                : 'Speak again'}
           </button>
         )}
       </div>
@@ -481,8 +412,8 @@ export default function ChairmanAiSummary() {
 
       <p className="text-xs text-gray-500 border-t pt-3">
         {language === 'te'
-          ? 'డెమో: 5 సీడెడ్ వేరియేషన్లు — టోటల్, జోన్ వారీ, ఎగ్జిక్యూటివ్ వారీ, ఏజెంట్లు, అనామలీ. ప్రొడక్షన్‌లో OPENAI_API_KEY / Gemini వంటి రియల్ AI కనెక్ట్ అవుతుంది.'
-          : 'Demo: 5 seeded variations — total, zone-wise, executive-wise, agents, anomaly. Production will connect a real AI API key (OpenAI / Gemini).'}
+          ? 'డెమో వాయిస్: smooth neural Telugu male voice (Microsoft Mohan). వ్యాకరణం సరిగా ఉన్న సాధారణ తెలుగు. ప్రొడక్షన్‌లో మీ AI / TTS API కనెక్ట్ అవుతుంది.'
+          : 'Demo voice: smooth neural Indian male voice (not browser robotic TTS). Telugu uses correct grammar. Production can connect your AI / TTS API key.'}
       </p>
     </div>
   );
