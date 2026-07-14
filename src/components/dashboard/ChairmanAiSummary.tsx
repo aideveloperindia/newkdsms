@@ -33,27 +33,136 @@ declare global {
   }
 }
 
+function splitForNaturalPauses(text: string): string[] {
+  const parts: string[] = [];
+  let buffer = '';
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    buffer += ch;
+    if (ch === '.' || ch === '?' || ch === '!' || ch === ',' || ch === ';' || ch === '।') {
+      const trimmed = buffer.trim();
+      if (trimmed) {
+        parts.push(trimmed);
+      }
+      buffer = '';
+    }
+  }
+
+  const rest = buffer.trim();
+  if (rest) {
+    parts.push(rest);
+  }
+
+  return parts.length > 0 ? parts : [text];
+}
+
+function pickNaturalVoice(language: SummaryLanguage): SpeechSynthesisVoice | null {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+
+  const scored = voices
+    .map((voice) => {
+      const lang = voice.lang.toLowerCase();
+      const name = voice.name.toLowerCase();
+      let score = 0;
+
+      if (language === 'te') {
+        if (lang.startsWith('te')) score += 100;
+        else if (lang.includes('en-in')) score += 20;
+        else return { voice, score: -1 };
+      } else {
+        if (lang.includes('en-in')) score += 100;
+        else if (lang.startsWith('en')) score += 70;
+        else return { voice, score: -1 };
+      }
+
+      if (
+        name.includes('natural') ||
+        name.includes('neural') ||
+        name.includes('enhanced') ||
+        name.includes('premium') ||
+        name.includes('studio')
+      ) {
+        score += 60;
+      }
+      if (name.includes('google')) score += 45;
+      if (name.includes('microsoft') || name.includes('azure')) score += 40;
+      if (
+        name.includes('samantha') ||
+        name.includes('ravi') ||
+        name.includes('veena') ||
+        name.includes('priya') ||
+        name.includes('neerja')
+      ) {
+        score += 25;
+      }
+      if (!voice.localService) score += 15;
+
+      return { voice, score };
+    })
+    .filter((item) => item.score >= 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored[0]?.voice || null;
+}
+
 function speakText(text: string, language: SummaryLanguage) {
   if (typeof window === 'undefined' || !window.speechSynthesis) return;
 
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = language === 'te' ? 'te-IN' : 'en-IN';
-  utterance.rate = 0.95;
 
-  const voices = window.speechSynthesis.getVoices();
-  const preferred =
-    voices.find((voice) =>
-      language === 'te'
-        ? voice.lang.toLowerCase().startsWith('te')
-        : voice.lang.toLowerCase().startsWith('en-in') || voice.lang.toLowerCase().startsWith('en')
-    ) || null;
+  const chunks = splitForNaturalPauses(text);
+  const voice = pickNaturalVoice(language);
+  let index = 0;
 
-  if (preferred) {
-    utterance.voice = preferred;
+  const speakNext = () => {
+    if (index >= chunks.length) return;
+
+    const chunk = chunks[index];
+    const utterance = new SpeechSynthesisUtterance(chunk);
+    utterance.lang = language === 'te' ? 'te-IN' : 'en-IN';
+    // Slightly slower + soft pitch feels less robotic than default
+    utterance.rate = language === 'te' ? 0.86 : 0.9;
+    utterance.pitch = 1.05;
+    utterance.volume = 1;
+
+    if (voice) {
+      utterance.voice = voice;
+    }
+
+    const endsWithSoftPause = /[,;]$/.test(chunk);
+    const pauseMs = endsWithSoftPause ? 340 : 620;
+
+    utterance.onend = () => {
+      index += 1;
+      if (index < chunks.length) {
+        window.setTimeout(speakNext, pauseMs);
+      }
+    };
+
+    utterance.onerror = () => {
+      index += 1;
+      if (index < chunks.length) {
+        window.setTimeout(speakNext, 200);
+      }
+    };
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Voices often load async on first visit
+  if (!window.speechSynthesis.getVoices().length) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.onvoiceschanged = null;
+      speakNext();
+    };
+    // Fallback if voiceschanged never fires
+    window.setTimeout(speakNext, 250);
+    return;
   }
 
-  window.speechSynthesis.speak(utterance);
+  speakNext();
 }
 
 export default function ChairmanAiSummary() {
@@ -67,6 +176,7 @@ export default function ChairmanAiSummary() {
   const [title, setTitle] = useState('');
   const [highlights, setHighlights] = useState<string[]>([]);
   const [spoken, setSpoken] = useState('');
+  const [spokenLanguage, setSpokenLanguage] = useState<SummaryLanguage>('te');
   const [speechSupported, setSpeechSupported] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
@@ -75,6 +185,9 @@ export default function ChairmanAiSummary() {
     setSpeechSupported(Boolean(Recognition));
     if (window.speechSynthesis) {
       window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
     }
   }, []);
 
@@ -108,6 +221,7 @@ export default function ChairmanAiSummary() {
       setTitle(result.title);
       setHighlights(result.highlights);
       setSpoken(result.spoken);
+      setSpokenLanguage(result.language);
       speakText(result.spoken, result.language);
     } finally {
       setChecking(false);
@@ -275,7 +389,7 @@ export default function ChairmanAiSummary() {
         {spoken && (
           <button
             type="button"
-            onClick={() => speakText(spoken, language)}
+            onClick={() => speakText(spoken, spokenLanguage)}
             className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-white px-4 py-2.5 text-sm font-medium text-amber-800 hover:bg-amber-50"
           >
             <SpeakerWaveIcon className="w-5 h-5" />

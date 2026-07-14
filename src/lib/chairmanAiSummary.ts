@@ -119,7 +119,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     spokenEn:
       "Sir, here is today's total summary. Total milk sales are forty eight thousand two hundred fifty litres. That is about six percent lower than yesterday. Two hundred eighteen agents are active. Karimnagar is leading, while Nizamabad and Warangal need attention.",
     spokenTe:
-      'అయ్యా, ఈరోజు మొత్తం సమ్మరీ చెప్తాను. ఈరోజు పాల అమ్మకాలు నలభై ఎనిమిది వేల రెండు వందల యాభై లీటర్లు. నిన్నతో పోలిస్తే కొంచెం తగ్గాయి, సుమారు ఆరు శాతం. రెండు వందల పద్దెనిమిది ఏజెంట్లు పనిలో ఉన్నారు. కరీంనగర్ మంచిగా పోతోంది. నిజామాబాద్, వరంగల్ మీద మాత్రం ఓసారి చూడాలి.',
+      'Sir, ఈరోజు మొత్తం సమ్మరీ చెప్తాను. ఈరోజు పాల అమ్మకాలు నలభై ఎనిమిది వేల రెండు వందల యాభై లీటర్లు. నిన్నతో పోలిస్తే కొంచెం తగ్గాయి, సుమారు ఆరు శాతం. రెండు వందల పద్దెనిమిది ఏజెంట్లు పనిలో ఉన్నారు. కరీంనగర్ మంచిగా పోతోంది. నిజామాబాద్, వరంగల్ మీద మాత్రం ఓసారి చూడాలి.',
   },
   zone_wise: {
     intent: 'zone_wise',
@@ -142,7 +142,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     spokenEn:
       'Sir, zone wise, Karimnagar is best today with twelve thousand eight hundred litres. Peddapalli is stable. Jagtial dropped a little. Warangal is down, and Nizamabad has the biggest fall among all zones.',
     spokenTe:
-      'అయ్యా, జోన్ వారీగా చెప్తాను. ఈరోజు కరీంనగర్ బెస్ట్. పన్నెండు వేల ఎనిమిది వందల లీటర్లు వచ్చాయి. పెద్దపల్లి సరిగ్గానే ఉంది. జగిత్యాల కొంచెం తగ్గింది. వరంగల్ తగ్గింది. నిజామాబాద్ అన్నింటికన్నా ఎక్కువ తగ్గింది. దానిమీద ఫోకస్ పెట్టాలి.',
+      'Sir, జోన్ వారీగా చెప్తాను. ఈరోజు కరీంనగర్ బెస్ట్. పన్నెండు వేల ఎనిమిది వందల లీటర్లు వచ్చాయి. పెద్దపల్లి సరిగ్గానే ఉంది. జగిత్యాల కొంచెం తగ్గింది. వరంగల్ తగ్గింది. నిజామాబాద్ అన్నింటికన్నా ఎక్కువ తగ్గింది. దానిమీద ఫోకస్ పెట్టాలి.',
   },
   executive_wise: {
     intent: 'executive_wise',
@@ -165,7 +165,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     spokenEn:
       'Sir, executive wise, Executive 4 and Executive 9 are doing well. Executive 16, 11 and 15 in Nizamabad are weak today. In Warangal, Executive 5 and 8 are also behind. Duty check shows Executive 16 visit looks genuine, but Executive 15 needs review.',
     spokenTe:
-      'అయ్యా, ఎగ్జిక్యూటివ్ వారీ సమ్మరీ ఇది. ఎగ్జిక్యూటివ్ నాలుగు, తొమ్మిది బాగా పని చేశారు. నిజామాబాద్‌లో పదహారు, పదకొండు, పదిహేను ఈరోజు బలహీనంగా ఉన్నారు. వరంగల్‌లో ఐదు, ఎనిమిది కూడా వెనకబడ్డారు. డ్యూటీ చెక్‌లో పదహారు విజిట్ సరిగ్గా కనిపిస్తోంది. కానీ పదిహేను మీద మళ్లీ చూడాలి.',
+      'Sir, ఎగ్జిక్యూటివ్ వారీ సమ్మరీ ఇది. ఎగ్జిక్యూటివ్ నాలుగు, తొమ్మిది బాగా పని చేశారు. నిజామాబాద్‌లో పదహారు, పదకొండు, పదిహేను ఈరోజు బలహీనంగా ఉన్నారు. వరంగల్‌లో ఐదు, ఎనిమిది కూడా వెనకబడ్డారు. డ్యూటీ చెక్‌లో పదహారు విజిట్ సరిగ్గా కనిపిస్తోంది. కానీ పదిహేను మీద మళ్లీ చూడాలి.',
   },
   agents: {
     intent: 'agents',
@@ -188,7 +188,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     spokenEn:
       'Sir, agents summary. Two hundred eighteen agents reported today. The biggest concern is Agent 6, who fell from ninety six litres yesterday to forty one today. Agents 23, 38, 51 and 72 are also weak. Most of the drop is under a few executives in Nizamabad and Warangal. Calling the weakest five agents before evening will help.',
     spokenTe:
-      'అయ్యా, ఏజెంట్ల సమ్మరీ చెప్తాను. ఈరోజు రెండు వందల పద్దెనిమిది మంది రిపోర్ట్ చేశారు. అన్నిటికన్నా ఎక్కువ సమస్య ఏజెంట్ ఆరు. నిన్న తొంభై ఆరు లీటర్లు, ఈరోజు నలభై ఒకటి మాత్రమే. ఏజెంట్ ఇరవై మూడు, ముప్పై ఎనిమిది, యాభై ఒకటి, డెబ్బై రెండు కూడా తగ్గారు. ఎక్కువ తగ్గుదల నిజామాబాద్, వరంగల్‌లోనే ఉంది. సాయంత్రం ముందు బలహీనమైన ఐదుగురికి కాల్ చేస్తే బాగుంటుంది.',
+      'Sir, ఏజెంట్ల సమ్మరీ చెప్తాను. ఈరోజు రెండు వందల పద్దెనిమిది మంది రిపోర్ట్ చేశారు. అన్నిటికన్నా ఎక్కువ సమస్య ఏజెంట్ ఆరు. నిన్న తొంభై ఆరు లీటర్లు, ఈరోజు నలభై ఒకటి మాత్రమే. ఏజెంట్ ఇరవై మూడు, ముప్పై ఎనిమిది, యాభై ఒకటి, డెబ్బై రెండు కూడా తగ్గారు. ఎక్కువ తగ్గుదల నిజామాబాద్, వరంగల్‌లోనే ఉంది. సాయంత్రం ముందు బలహీనమైన ఐదుగురికి కాల్ చేస్తే బాగుంటుంది.',
   },
   anomaly: {
     intent: 'anomaly',
@@ -211,7 +211,7 @@ export const SEEDED_SUMMARIES: Record<SummaryIntent, SeededSummary> = {
     spokenEn:
       'Sir, anomaly summary. Nizamabad sales drop is higher than a normal day. Agent 6 fall is unusually sharp. Executive 15 location looks suspicious, maybe from home. Twenty two agents have still not reported. On the positive side, Executive 16 field visit looks genuine.',
     spokenTe:
-      'అయ్యా, అనామలీ సమ్మరీ ఇది. నిజామాబాద్ సేల్స్ సాధారణ రోజు కంటే ఎక్కువ తగ్గాయి. ఏజెంట్ ఆరు ఒక్కసారిగా చాలా పడిపోయాడు. ఎగ్జిక్యూటివ్ పదిహేను లొకేషన్ అనుమానంగా ఉంది, ఇంటి నుంచి తీసినట్టు కనిపిస్తోంది. ఇంకా ఇరవై రెండు మంది ఏజెంట్లు రిపోర్ట్ చేయలేదు. మంచి విషయం ఏమిటంటే, ఎగ్జిక్యూటివ్ పదహారు ఫీల్డ్ విజిట్ సరిగ్గా ఉంది.',
+      'Sir, అనామలీ సమ్మరీ ఇది. నిజామాబాద్ సేల్స్ సాధారణ రోజు కంటే ఎక్కువ తగ్గాయి. ఏజెంట్ ఆరు ఒక్కసారిగా చాలా పడిపోయాడు. ఎగ్జిక్యూటివ్ పదిహేను లొకేషన్ అనుమానంగా ఉంది, ఇంటి నుంచి తీసినట్టు కనిపిస్తోంది. ఇంకా ఇరవై రెండు మంది ఏజెంట్లు రిపోర్ట్ చేయలేదు. మంచి విషయం ఏమిటంటే, ఎగ్జిక్యూటివ్ పదహారు ఫీల్డ్ విజిట్ సరిగ్గా ఉంది.',
   },
 };
 
