@@ -16,7 +16,7 @@ export const DEMO_ROLES: DemoRole[] = [
     id: 'management',
     name: 'Management User',
     role: 'management',
-    description: 'Full company view — all negative ZMs, executives & agents',
+    description: 'Chairman AI voice summary + full company negatives & duty verification',
   },
   {
     id: 'agm',

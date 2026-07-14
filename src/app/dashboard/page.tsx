@@ -14,6 +14,7 @@ import OutboundDutyForm from '@/components/executive/OutboundDutyForm';
 import InboundDutyForm from '@/components/executive/InboundDutyForm';
 import ExecutiveVisitAiAgent from '@/components/dashboard/ExecutiveVisitAiAgent';
 import ExecutiveDutyTracker from '@/components/dashboard/ExecutiveDutyTracker';
+import ChairmanAiSummary from '@/components/dashboard/ChairmanAiSummary';
 import { getDemoNegativesForRole } from '@/lib/demoData';
 
 const ROLES_WITH_NEGATIVES = ['management', 'agm', 'zonal_manager', 'executive'];
@@ -206,6 +207,7 @@ export default function DashboardPage() {
       case 'management':
         return (
           <div className="space-y-6">
+            <ChairmanAiSummary />
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               <div className="bg-white p-6 rounded-lg shadow">
                 <h3 className="text-lg font-semibold mb-4">Total Revenue</h3>
