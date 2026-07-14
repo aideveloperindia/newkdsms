@@ -270,7 +270,7 @@ function normalizeQuery(text: string): string {
   return text
     .toLowerCase()
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/[^a-z0-9\u0c00-\u0c7f\s]/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     // Common Tanglish / speech typos
